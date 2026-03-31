@@ -1,0 +1,18 @@
+# .github/workflows/example.yml
+
+name: My First Workflow
+
+on:
+  push:
+    branches: [ main ] # Trigger on push to the main branch
+
+jobs:
+  greet: # Define a job named 'greet'
+    runs-on: ubuntu-latest # Specify the runner environment
+
+    steps:
+      - name: Checkout repository code # First step: Checkout code
+        uses: actions/checkout@v4 # Use the official checkout action
+
+      - name: Print a greeting # Second step: Run a command
+        run: echo "Hello, GitHub Actions!" # Execute a shell command
